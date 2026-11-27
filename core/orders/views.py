@@ -1,15 +1,16 @@
 from decimal import Decimal
 
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, render, redirect
-from django.views.generic import DetailView, ListView
 from accounts.models import Address
-from orders import services
-from django.views.decorators.http import require_POST, require_GET
-from django.core.exceptions import ValidationError
-from orders.models import Order
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import ValidationError
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_GET, require_POST
+from django.views.generic import DetailView, ListView
+
+from orders import services
+from orders.models import Order
 
 
 class OrderList(LoginRequiredMixin, ListView):
@@ -30,12 +31,8 @@ class OrderDetail(LoginRequiredMixin, DetailView):
     model = Order
     template_name = "orders/detail.html"
     
-    def get_object(self):
-        # order page find by order_key
-        return get_object_or_404(
-            Order,
-            order_key=self.kwargs["order_key"]
-        )
+    slug_field = "order_key"
+    slug_url_kwarg = "order_key"
         
     def get_queryset(self):  
         return self.request.user.orders.prefetch_related("items")
@@ -54,8 +51,8 @@ def checkout(request):
     
     cart = services.get_user_cart(user)
     
-    subtotal = Decimal("0")
-    discount_total = Decimal("0")
+    subtotal = Decimal(0)
+    discount_total = Decimal(0)
     
     number_of_items = 0
     
@@ -91,7 +88,11 @@ def place_order(request):
     """
     address_id = request.POST.get("address")
     
-    address = get_object_or_404(Address, id=address_id, user=request.user)
+    address = get_object_or_404(
+        Address,
+        id=address_id,
+        user=request.user
+    )
     
     try:
         order = services.checkout(request.user, address)
@@ -99,6 +100,11 @@ def place_order(request):
     except ValidationError as exc:
         for error in exc.messages:
             messages.error(request, error)
+            
+            return redirect("order:checkout")
     
-    return redirect("payment:page", order.order_key)
+    return redirect(
+        "payment:page",
+        order.order_key
+    )
     
