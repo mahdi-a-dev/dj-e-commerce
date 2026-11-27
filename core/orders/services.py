@@ -1,11 +1,13 @@
-from django.db import transaction
-from django.core.exceptions import ValidationError
-from decimal import Decimal
-from orders.models import Order, OrderItem
-from products.models import Product
-from django.utils import timezone
 from datetime import timedelta
+from decimal import Decimal
+from cart.models import Cart
+from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.db.models import F
+from django.utils import timezone
+from products.models import Product
+
+from orders.models import Order, OrderItem
 
 ORDER_DURATION = 15
 
@@ -16,13 +18,14 @@ def get_user_cart(user):
     Raises:
         ValidationError: If the user does not have a shopping cart.
     """
-    if not user.cart:
+    try:
+        return user.cart
+    
+    except Cart.DoesNotExist:
         raise ValidationError(
             "شما سبد خریدی ندارید."
         )
-    
-    return user.cart
-
+        
 def validate_cart(user, cart, address):
     """
     Validate user's cart and its cart items.
@@ -88,8 +91,8 @@ def create_order(user, cart, address):
     postal_code = address.postal_code
     full_address = address.full_address
     
-    subtotal = Decimal("0")
-    discount_amount = Decimal("0")
+    subtotal = Decimal(0)
+    discount_amount = Decimal(0)
     
     for item in cart.items.select_related("product"):
         product = item.product
@@ -219,7 +222,3 @@ def cancel_expireds():
     
     for order in orders:
         cancel_order(order)
-        
-        order.status = Order.Status.CANCELED
-        
-        order.save(update_fields=["status"])
