@@ -1,8 +1,9 @@
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
-
-from products.models import Category, Product
+from common.tests.factories import products_factories as f
+from products.models import Product
+from decimal import Decimal
 
 
 class TestProductModel(TestCase):
@@ -10,24 +11,18 @@ class TestProductModel(TestCase):
     Test product model.
     """
     @classmethod
-    def setUpTestData(self):
-        self.category = Category.objects.create(name="django", slug="django")
-        self.data1 = Product.objects.create(
-            category_id=self.category.pk,
-            title="django beginners",
-            slug="django-beginners",
-            price="20",
-            main_image="django",
-            stock_quantity=3,
+    def setUpTestData(cls):
+        cls.category = f.create_test_category()
+        cls.data1 = f.create_test_product(
+            category=cls.category,
+            title="Pc",
+            stock_quantity=3
         )
-        self.data2 = Product.objects.create(
-            category_id=self.category.pk,
-            title="django advanced",
-            slug="django-advanced",
-            price="20",
-            main_image="django",
+        cls.data2 = f.create_test_product(
+            category=cls.category,
+            title="Tv",
             stock_quantity=10,
-            is_active=False,
+            is_active=False
         )
 
     def test_products_model_entry(self):
@@ -36,7 +31,7 @@ class TestProductModel(TestCase):
         """
         data = self.data1
         self.assertTrue(isinstance(data, Product))
-        self.assertEqual(str(data), "django beginners")
+        self.assertEqual(str(data), "Pc")
 
     def test_products_url(self):
         """
@@ -55,24 +50,18 @@ class TestProductModel(TestCase):
         Test product fails to save when price is negative
         """
         with self.assertRaises(IntegrityError), transaction.atomic():
-            Product.objects.create(
-                category_id=self.category.pk,
-                title="django",
-                slug="django",
-                price="-1",
-                main_image="django",
+            f.create_test_product(
+                category=self.category,
+                price=Decimal(-1)
             )
 
     def test_is_in_stock(self):
         """
         Test is_in_stock method
         """
-        product = Product.objects.create(
-            category_id=self.category.pk,
-            title="product",
-            slug="product",
-            price="20",
-            main_image="django",
+        product = f.create_test_product(
+            category=self.category,
+            stock_quantity=0
         )
 
         self.assertFalse(product.is_in_stock)

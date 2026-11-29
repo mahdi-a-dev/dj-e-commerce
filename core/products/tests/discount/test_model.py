@@ -3,29 +3,24 @@ from datetime import timedelta
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.utils import timezone
-
-from products.models import Category, Discount, Product
+from common.tests.factories import products_factories as f
+from products.models import Discount
 
 
 class TestDiscountModel(TestCase):
-    def setUp(self):
-        self.category = Category.objects.create(name="django", slug="django")
-        self.product1 = Product.objects.create(
-            category_id=self.category.pk,
-            title="django beginners",
-            slug="django-beginners",
-            price="20",
-            main_image="django",
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = f.create_test_category()
+        cls.product1 = f.create_test_product(
+            category=cls.category,
+            title="Pc"
         )
-        self.product2 = Product.objects.create(
-            category_id=self.category.pk,
-            title="django advanced",
-            slug="django-advanced",
-            price="20",
-            main_image="django",
-            is_active=False,
+        cls.product2 = f.create_test_product(
+            category=cls.category,
+            title="Tv",
+            is_active=False
         )
-        self.data = Discount.objects.create(
+        cls.data = Discount.objects.create(
             name="Discount",
             percentage=50,
             start_date=timezone.localdate(),

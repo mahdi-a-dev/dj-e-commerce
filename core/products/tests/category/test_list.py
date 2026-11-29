@@ -1,6 +1,7 @@
 from django.test import TestCase
-from products.models import Product, Category
 from django.urls import reverse
+from common.tests.factories import products_factories as f
+from decimal import Decimal
 from products.tests.mixins.product_mixin import ProductListTestMixin
 
 
@@ -10,46 +11,31 @@ class CategoryListTests(ProductListTestMixin, TestCase):
     
     Use ProductListMixin which contains 
     Active product, Pagination and Ordering Tests.
-    
     """
     @classmethod
     def setUpTestData(cls):
         # Initializing Categories and Products
         
-        cls.category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
+        cls.category = f.create_test_category()
         
         # Active product to be displayed
-        cls.active_product = Product.objects.create(
-            category_id=cls.category.pk,
-            title="pc",
-            slug="pc",
-            price="2000",
-            main_image="pc",
-            stock_quantity=3,
+        cls.active_product = f.create_test_product(
+            category=cls.category,
+            title="Pc"
         )
-        
+
         # Inactive product that should not be displayed
-        cls.inactive_product = Product.objects.create(
-            category_id=cls.category.pk,
-            title="pc 2",
-            slug="pc 2",
-            price="40000",
-            main_image="pc",
-            stock_quantity=10,
-            is_active=False,
+        cls.inactive_product = f.create_test_product(
+            category=cls.category,
+            title="Tv",
+            is_active=False
         )
-        
+       
        # Another active product for use in product sorting
-        Product.objects.create(
-            category_id=cls.category.pk,
-            title="new",
-            slug="mew",
-            price="1000",
-            main_image="new",
-            stock_quantity=6,
+        f.create_test_product(
+            category=cls.category,
+            title="Game",
+            price=Decimal(2000)    
         )
         
         # View url
@@ -61,19 +47,14 @@ class CategoryListTests(ProductListTestMixin, TestCase):
         )
 
         # another category
-        category = Category.objects.create(
-            name="other-category",
+        category = f.create_test_category(
+            name="other category",
             slug="other-category"
         )
         
         # product with this category
-        cls.product = Product.objects.create(
-            category_id=category.pk,
-            title="other",
-            slug="mew",
-            price="10000",
-            main_image="new",
-            stock_quantity=6,
+        cls.product = f.create_test_product(
+            category=category
         )
         
     

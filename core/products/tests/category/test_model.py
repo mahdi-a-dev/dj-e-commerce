@@ -1,5 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
+from common.tests.factories import products_factories as f
 
 from products.models import Category
 
@@ -9,7 +10,7 @@ class TestCategoryModel(TestCase):
     Test category model.
     """
     def setUp(self):
-        self.category = Category.objects.create(name="django", slug="django")
+        self.category = f.create_test_category()
 
     def test_category_model_entry(self):
         """
@@ -17,7 +18,7 @@ class TestCategoryModel(TestCase):
         """
         data = self.category
         self.assertTrue(isinstance(data, Category))
-        self.assertEqual(str(data), "django")
+        self.assertEqual(str(data), "tech")
 
     def test_category_url(self):
         """
