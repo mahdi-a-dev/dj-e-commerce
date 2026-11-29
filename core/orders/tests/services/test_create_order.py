@@ -1,14 +1,13 @@
-from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
-from products.models import Category, Product
-from cart.models import CartItem
 from orders.services import create_order
-from accounts.models import Address
 from orders.models import Order
 from decimal import Decimal
-
-User = get_user_model()
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+    cart_factories as cf
+)
 
 
 class TestCreateOrderService(TestCase):
@@ -17,10 +16,7 @@ class TestCreateOrderService(TestCase):
     """
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09100000000",
-            password="test-123"
-        )
+        cls.user = af.create_test_user()
         
         cls.profile = cls.user.profile
         
@@ -30,42 +26,19 @@ class TestCreateOrderService(TestCase):
         
         cls.cart = cls.user.cart
         
-        cls.address = Address.objects.create(
-            user=cls.user,
-            title="home",
-            province="Qazvin",
-            city="Qazvin",
-            postal_code="3345454502",
-            full_address="user address"
+        cls.address = af.create_test_address(cls.user)
+        
+        category = pf.create_test_category()
+        
+        cls.products = pf.create_test_products(
+            category=category,
+            stock_quantity=3,
+            number_of_product=5
         )
         
-        category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
-        
-        cls.products = Product.objects.bulk_create(
-            [
-                Product(
-                    category_id=category.pk,
-                    title=f"product {i}",
-                    slug=f"product-{i}",
-                    price="1000",
-                    main_image="product",
-                    stock_quantity=5
-                )
-                for i in range(3)
-            ]
-        )
-        
-        cls.cart_items = CartItem.objects.bulk_create(
-            [
-                CartItem(
-                    cart=cls.cart,
-                    product=product
-                )
-                for product in cls.products
-            ]
+        cls.cart_items = cf.create_test_cart_items(
+            cart=cls.cart,
+            products=cls.products
         )
     
     def test_creating_order(self):

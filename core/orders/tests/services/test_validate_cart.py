@@ -1,12 +1,11 @@
-from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
-from products.models import Category, Product
-from cart.models import CartItem
 from orders.services import validate_cart
-from accounts.models import Address
-
-User = get_user_model()
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+    cart_factories as cf
+)
 
 
 class TestValidateCartService(TestCase):
@@ -15,37 +14,17 @@ class TestValidateCartService(TestCase):
     """
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09100000000",
-            password="test-123"
-        )
+        cls.user = af.create_test_user()
         
         cls.cart = cls.user.cart
         
-        cls.address = Address.objects.create(
-            user=cls.user,
-            title="home",
-            province="Qazvin",
-            city="Qazvin",
-            postal_code="3345454502",
-            full_address="user address"
-        )
+        cls.address = af.create_test_address(cls.user)
         
-        category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
+        category = pf.create_test_category()
         
-        cls.product = Product.objects.create(
-            category_id=category.pk,
-            title="product-1",
-            slug="product-1",
-            price=23400,
-            main_image="product",
-            stock_quantity=5,
-        )
+        cls.product = pf.create_test_product(category)
         
-        cls.cart_item = CartItem.objects.create(
+        cls.cart_item = cf.create_test_cart_item(
             cart=cls.cart,
             product=cls.product
         )
@@ -67,9 +46,8 @@ class TestValidateCartService(TestCase):
         """
         Test validate cart when user is not owner.
         """
-        another_user = User.objects.create_user(
-            phone_number="09190000000",
-            password="test-123"
+        another_user = af.create_test_user(
+            phone_number="09190000000"
         )
         
         with self.assertRaises(ValidationError):

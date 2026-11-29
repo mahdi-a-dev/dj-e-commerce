@@ -1,9 +1,7 @@
-from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
+from common.tests.factories import accounts_factories as f
 from orders.services import get_user_cart
-
-User = get_user_model()
 
 
 class TestGetCartService(TestCase):
@@ -12,10 +10,7 @@ class TestGetCartService(TestCase):
     """
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09101112233",
-            password="test-123"
-        )
+        cls.user = f.create_test_user()
         
         cls.cart = cls.user.cart
     

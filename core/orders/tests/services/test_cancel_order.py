@@ -1,16 +1,14 @@
-from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
-from products.models import Category, Product
-from cart.models import CartItem
 from orders.services import cancel_order
-from accounts.models import Address
-from orders.models import Order, OrderItem
-from django.utils import timezone
-from datetime import timedelta
+from orders.models import Order
 from decimal import Decimal
-
-User = get_user_model()
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+    cart_factories as cf,
+    order_factories as of
+)
 
 
 class TestCancelOrderService(TestCase):
@@ -19,10 +17,7 @@ class TestCancelOrderService(TestCase):
     """
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09100000000",
-            password="test-123"
-        )
+        cls.user = af.create_test_user()
         
         cls.profile = cls.user.profile
         
@@ -32,64 +27,35 @@ class TestCancelOrderService(TestCase):
         
         cls.cart = cls.user.cart
         
-        cls.address = Address.objects.create(
-            user=cls.user,
-            title="home",
-            province="Qazvin",
-            city="Qazvin",
-            postal_code="3345454502",
-            full_address="user address"
-        )
+        cls.address = af.create_test_address(cls.user)
         
-        category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
+        category = pf.create_test_category()
         
-        cls.product = Product.objects.create(
-            category_id=category.pk,
-            title=f"product",
-            slug=f"product",
-            price=1000,
-            main_image="product",
+        cls.product = pf.create_test_product(
+            category=category,
+            price=Decimal(1000),
             stock_quantity=10
         )
         
-        cls.cart_item = CartItem.objects.create(
+        cls.cart_item = cf.create_test_cart_item(
             cart=cls.cart,
             product=cls.product,
-            quantity=3
-
+            quantity=2
         )
-        
-        full_name = f"{cls.profile.first_name} {cls.profile.last_name}"
-        now = timezone.now()
 
-        cls.order = Order.objects.create(
+        cls.order = of.create_test_order(
             user=cls.user,
+            profile=cls.profile,
             address=cls.address,
-            full_name=full_name,
-            phone_number=cls.user.phone_number.as_national,
-            
-            shipping_province=cls.address.province,
-            shipping_city=cls.address.city,
-            shipping_postal_code=cls.address.postal_code,
-            shipping_full_address=cls.address.full_address,
-            
-            status=Order.Status.PENDING_PAYMENT,
-            expired=now + timedelta(minutes=15),
             subtotal=Decimal(2000),
             discount_amount=Decimal(0),
             total=Decimal(2000)
         )
         
-        cls.order_item = OrderItem.objects.create(
+        cls.order_item = of.create_test_order_item(
             order=cls.order,
             product=cls.product,
-            quantity=cls.cart_item.quantity,
-            unit_price=cls.product.price,
-            discount_amount=Decimal(0),
-            total_price=Decimal(2000)
+            quantity=cls.cart_item.quantity
         )
         
         
@@ -110,7 +76,7 @@ class TestCancelOrderService(TestCase):
         # After the cancellation.
         self.assertEqual(
             self.product.stock_quantity,
-            13
+            12
         )
         
     def test_cancelling_order_will_set_order_status_to_cancel(self):
