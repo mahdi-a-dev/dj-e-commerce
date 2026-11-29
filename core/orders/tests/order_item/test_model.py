@@ -1,14 +1,13 @@
-from accounts.models import Address
-from django.contrib.auth import get_user_model
 from django.test import TestCase
 from decimal import Decimal
-from orders.models import Order
-from django.utils import timezone
-from datetime import timedelta
 from orders.models import OrderItem
-from products.models import Product, Category
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+    order_factories as of
+)
 
-User = get_user_model()
+
 
 
 class TestOrderItemModel(TestCase):
@@ -17,56 +16,28 @@ class TestOrderItemModel(TestCase):
     """
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09101478512",
-            password="user-password-123"
-        )
-        cls.address = Address.objects.create(
-            user=cls.user,
-            title="home address",
-            province="qazvin",
-            city="abyek",
-            postal_code="3325214502",
-            full_address="user address"
-        )
+        cls.user = af.create_test_user()
+        cls.address = af.create_test_address(cls.user)
         
-        category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
+        cls.profile = cls.user.profile
         
-        cls.product = Product.objects.create(
-            category_id=category.pk,
-            title=f"product",
-            slug=f"product",
-            price="1000",
-            main_image="product",
-            stock_quantity=5
+        category = pf.create_test_category()
+        
+        cls.product = pf.create_test_product(
+            category=category,
+            price=Decimal(1000)
         )
 
-        cls.order = Order.objects.create(
+        cls.order = of.create_test_order(
             user=cls.user,
-            address=cls.address,
-            full_name=cls.user.profile.first_name + " " + cls.user.profile.last_name,
-            phone_number=cls.user.phone_number.as_national,
-            shipping_province=cls.address.province,
-            shipping_city=cls.address.city,
-            shipping_postal_code=cls.address.postal_code,
-            shipping_full_address=cls.address.full_address,
-            expired=timezone.now() + timedelta(minutes=15),
-            subtotal=Decimal(1000),
-            discount_amount=Decimal(200),
-            total=Decimal(800)
+            profile=cls.profile,
+            address=cls.address
         )
         
-        cls.order_item = OrderItem.objects.create(
+        cls.order_item = of.create_test_order_item(
             order=cls.order,
             product=cls.product,
-            product_title=cls.product.title,
-            unit_price=Decimal(1000),
-            quantity=3,
-            discount_amount=Decimal(0),
-            total_price=Decimal(3000)
+            quantity=3
         )
         
     def test_model_entry(self):

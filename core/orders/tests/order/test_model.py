@@ -1,12 +1,10 @@
-from accounts.models import Address
-from django.contrib.auth import get_user_model
 from django.test import TestCase
 from decimal import Decimal
 from orders.models import Order
-from django.utils import timezone
-from datetime import timedelta
-
-User = get_user_model()
+from common.tests.factories import (
+    accounts_factories as af,
+    order_factories as of
+)
 
 
 class TestOrderModel(TestCase):
@@ -15,31 +13,14 @@ class TestOrderModel(TestCase):
     """
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09101478512",
-            password="user-password-123"
-        )
-        cls.address = Address.objects.create(
-            user=cls.user,
-            title="home address",
-            province="qazvin",
-            city="abyek",
-            postal_code="3325214502",
-            full_address="user address"
-        )
+        cls.user = af.create_test_user()
+                
+        cls.address = af.create_test_address(cls.user)
 
-        cls.order = Order.objects.create(
+        cls.order = of.create_test_order(
             user=cls.user,
+            profile=cls.user.profile,
             address=cls.address,
-            full_name=cls.user.profile.first_name + " " + cls.user.profile.last_name,
-            phone_number=cls.user.phone_number.as_national,
-            shipping_province=cls.address.province,
-            shipping_city=cls.address.city,
-            shipping_postal_code=cls.address.postal_code,
-            shipping_full_address=cls.address.full_address,
-            expired=timezone.now() + timedelta(minutes=15),
-            subtotal=Decimal(1000),
-            discount_amount=Decimal(200),
             total=Decimal(800)
         )
         
