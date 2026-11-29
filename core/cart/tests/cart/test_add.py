@@ -1,7 +1,10 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
-from products.models import Category, Product
 from cart.models import CartItem
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+)
 from common.tests.accress_mixin import (
     AnonymousUserAccessMixin,
     AuthenticatedUserAccessMixin
@@ -18,7 +21,6 @@ class TestAddItemView(
     """
     Test add item view.
     """
-    
     url_name = "cart:add"
     
     expected_get_status = 405
@@ -26,31 +28,19 @@ class TestAddItemView(
     
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09190000000",
-            password="test-123"
-        )
+        cls.user = af.create_test_user()
         
         cls.cart = cls.user.cart
         
-        cls.category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
+        cls.category = pf.create_test_category()
         
-        cls.product = Product.objects.create(
-            category_id=cls.category.pk,
-            title="Product",
-            slug="Product",
-            price=1000,
-            main_image="other",
-            stock_quantity=4 
+        cls.product = pf.create_test_product(
+            category=cls.category
         )
     
         # another user
-        cls.another_user = User.objects.create_user(
-            phone_number="09100000000",
-            password="test-123"
+        cls.another_user = af.create_test_user(
+            phone_number="09190000000"
         )
     
     def get_url_kwargs(self):

@@ -1,14 +1,13 @@
-from django.contrib.auth import get_user_model
 from django.test import TestCase
-from products.models import Category, Product
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+    cart_factories as cf
+)
 from common.tests.accress_mixin import (
     AnonymousUserAccessMixin,
     AuthenticatedUserAccessMixin
 )
-
-from cart.models import CartItem
-
-user = get_user_model()
 
 
 class TestCartDetailView(
@@ -27,65 +26,40 @@ class TestCartDetailView(
     @classmethod
     def setUpTestData(cls):
         # The user to test cart
-        cls.user = user.objects.create_user(
-            phone_number="09101236789",
-            password="password-123"
-        )
+        cls.user = af.create_test_user()
+        
         # The other user
-        cls.other_user = user.objects.create_user(
-            phone_number="09100000000",
-            password="password-123"
+        cls.other_user = af.create_test_user(
+            phone_number="09190000000",
         )
+        
         # Users carts
         cls.cart = cls.user.cart
         cls.other_cart = cls.other_user.cart
         
-        category = Category.objects.create(
-            name="tech",
-            slug="tech"
-        )
+        category = pf.create_test_category()
         
-        products = Product.objects.bulk_create(
-            [
-                Product(
-                    category_id=category.pk,
-                    title=f"Product {i}",
-                    slug=f"Product-{i}",
-                    price=1000 * i,
-                    main_image=f"P {i}",
-                    stock_quantity=4
-                )
-                for i in range(1, 6)
-            ]
+        products = pf.create_test_products(
+            category=category,
+            stock_quantity=5,
+            number_of_product=3
         )
         
         # Items present in the user's cart
-        cls.cart_items = CartItem.objects.bulk_create(
-            [
-                CartItem(
-                    cart=cls.cart,
-                    product=product,
-                    quantity=1
-                )
-                for product in products
-            ]
+        cls.cart_items = cf.create_test_cart_items(
+            cart=cls.cart,
+            products=products,
+            
         )
         
-        
-        
-        other_product = Product.objects.create(
-            category_id=category.pk,
-            title="Other Product",
-            slug="Other-Product",
-            price=1000,
-            main_image="other",
-            stock_quantity=4  
+        other_product =pf.create_test_product(
+            category=category
         )
+        
         # An item that is not present in the user's cart
-        CartItem.objects.create(
+        cf.create_test_cart_item(
             cart=cls.other_cart,
-            product=other_product,
-            quantity=1
+            product=other_product
         )
         
     def test_user_can_see_own_cart_items(self):

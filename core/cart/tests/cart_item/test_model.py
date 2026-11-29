@@ -1,41 +1,30 @@
-from django.contrib.auth import get_user_model
 from django.db import IntegrityError
 from django.test import TestCase
-from products.models import Category, Product
-
+from common.tests.factories import (
+    accounts_factories as af,
+    products_factories as pf,
+    cart_factories as cf
+    
+)
 from cart.models import CartItem
-
-user = get_user_model()
 
 
 class TestCartItemModel(TestCase):
 
     @classmethod
-    def setUpTestData(self):
-        self.user = user.objects.create_user(
-            phone_number="09101478512",
-            password="user-password-123"
-        )
-        self.cart = self.user.cart
+    def setUpTestData(cls):
+        cls.user = af.create_test_user()
+        cls.cart = cls.user.cart
         
-        self.category = Category.objects.create(
-            name='django',
-            slug='django'
+        cls.category = pf.create_test_category()
         
-        )
-        self.product = Product.objects.create(
-            category_id=self.category.pk,
-            title='django beginners',
-            slug='django-beginners',
-            main_image='django',
-            stock_quantity=2,
-            price='20'
+        cls.product = pf.create_test_product(
+            category=cls.category
         )
         
-        self.cart_item = CartItem.objects.create(
-            cart=self.cart,
-            product=self.product,
-            quantity=1
+        cls.cart_item = cf.create_test_cart_item(
+            cart=cls.cart,
+            product=cls.product
         )
 
     def test_cart_item_model_entry(self):

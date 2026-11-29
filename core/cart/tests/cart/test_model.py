@@ -1,22 +1,18 @@
-from django.contrib.auth import get_user_model
 from django.test import TestCase
-
+from common.tests.factories import accounts_factories as f
 from cart.models import Cart
 
-user = get_user_model()
 
 
 class TestCartModel(TestCase):
     """
     Test cart model.
     """
-    def setUp(self):
-        self.user = user.objects.create_user(
-            phone_number="09101478512",
-            password="user-password-123"
-        )
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = f.create_test_user()
         
-        self.cart = self.user.cart
+        cls.cart = cls.user.cart
 
     def test_model_entry(self):
         """
