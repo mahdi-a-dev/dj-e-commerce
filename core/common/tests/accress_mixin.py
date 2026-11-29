@@ -6,6 +6,9 @@ class BaseAccessTestMixin:
     url_name = None
     valid_data = {}
     
+    def get_valid_data(self):
+        return self.valid_data
+    
     def get_url_kwargs(self):
         return {}
     
@@ -37,7 +40,7 @@ class AnonymousUserAccessMixin(BaseAccessTestMixin):
         
         response = self.client.post(
             self.get_url(),
-            data=self.valid_data.copy()
+            data=self.get_valid_data().copy()
         )
         
         self.assertEqual(response.status_code, 302)
@@ -73,7 +76,7 @@ class AuthenticatedUserAccessMixin(BaseAccessTestMixin):
         
         response = self.client.post(
             self.get_url(),
-            data=self.valid_data.copy()
+            data=self.get_valid_data().copy()
         )
         
         self.assertEqual(
