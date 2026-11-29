@@ -1,11 +1,9 @@
 from django.test import TestCase
-from django.contrib.auth import get_user_model
+from common.tests.factories import accounts_factories as f
 from common.tests.accress_mixin import (
     AnonymousUserAccessMixin,
     AuthenticatedUserAccessMixin
 )
-
-User = get_user_model()
 
 
 class EditProfileTests(
@@ -24,10 +22,7 @@ class EditProfileTests(
     
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09122589632",
-            password="regular-password-123"
-        )
+        cls.user = f.create_test_user()
         
         cls.profile = cls.user.profile
         

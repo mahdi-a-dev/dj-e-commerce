@@ -1,12 +1,10 @@
 from django.test import TestCase
-from django.contrib.auth import get_user_model
 from accounts.models import Address
+from common.tests.factories import accounts_factories as f
 from common.tests.accress_mixin import (
     AnonymousUserAccessMixin,
     AuthenticatedUserAccessMixin
 )
-
-User = get_user_model()
 
 
 class AddAddressTests(
@@ -31,10 +29,7 @@ class AddAddressTests(
     
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09122589632",
-            password="regular-password-123"
-        )
+        cls.user = f.create_test_user()
         
         
     def test_user_can_add_address(self):

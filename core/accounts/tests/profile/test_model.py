@@ -1,10 +1,6 @@
-from django.contrib.auth import get_user_model
-from django.db import IntegrityError, transaction
 from django.test import TestCase
-
+from common.tests.factories import accounts_factories as f
 from accounts.models import Profile
-
-User = get_user_model()
 
 
 class TestProfileModel(TestCase):
@@ -12,10 +8,7 @@ class TestProfileModel(TestCase):
     Test profile model.
     """
     def setUp(self):
-        self.user = User.objects.create_user(
-            phone_number="09302263666",
-            password="user-password-123"
-        )
+        self.user = f.create_test_user()
         
         self.profile = self.user.profile
         

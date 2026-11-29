@@ -1,29 +1,17 @@
-from django.contrib.auth import get_user_model
 from django.test import TestCase
-
+from common.tests.factories import accounts_factories as f
 from accounts.models import Address
-
-User = get_user_model()
 
 
 class TestAddressModel(TestCase):
     """
     Test address model.
     """
-    def setUp(self):
-        self.user = User.objects.create_user(
-            phone_number="09302263666",
-            password="user-password-123"
-        )
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = f.create_test_user()
 
-        self.address = Address.objects.create(
-            user=self.user,
-            title="home address",
-            province="Tehran",
-            city="Tehran",
-            postal_code="3325214502",
-            full_address="user address"
-        )
+        cls.address = f.create_test_address(cls.user)
     
     def test_address_model_entry(self):
         """

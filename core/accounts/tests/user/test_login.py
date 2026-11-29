@@ -1,9 +1,7 @@
 from django.test import TestCase
 from accounts.forms import LoginForm
 from django.urls import reverse
-from django.contrib.auth import get_user_model
-
-User = get_user_model()
+from common.tests.factories import accounts_factories as f
 
 
 class LoginTests(TestCase):
@@ -14,14 +12,13 @@ class LoginTests(TestCase):
     def setUpTestData(cls):
         cls.url = reverse("accounts:login")
         
-        cls.user = User.objects.create_user(
-            phone_number="09102263465",
-            password="password-123"
+        cls.user = f.create_test_user(
+            phone_number="09102263465"
         )
         
         cls.valid_data = {
             "username": "09102263465",
-            "password": "password-123"
+            "password": "test-123"
         }
         
     
@@ -53,7 +50,7 @@ class LoginTests(TestCase):
         invalid_form = LoginForm(
             data={
                 "username": "invalid-phone",
-                "password": "password1-123"
+                "password": "test-123"
             }
         )
         

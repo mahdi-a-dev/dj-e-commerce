@@ -1,13 +1,11 @@
 from django.test import TestCase
-from django.contrib.auth import get_user_model
 from django.urls import reverse
 from accounts.models import Address
+from common.tests.factories import accounts_factories as f
 from common.tests.accress_mixin import (
     AnonymousUserAccessMixin,
     AuthenticatedUserAccessMixin
 )
-
-User = get_user_model()
 
 
 class DeleteAddressTests(
@@ -25,35 +23,22 @@ class DeleteAddressTests(
     
     @classmethod
     def setUpTestData(cls):
-        cls.user = User.objects.create_user(
-            phone_number="09122589632",
-            password="regular-password-123"
-        )
+        cls.user = f.create_test_user()
            
         # The address we use for delete
-        cls.address = Address.objects.create(
-            user=cls.user,
-            title="home",
-            province="Qazvin",
-            city="Qazvin",
-            postal_code="3345454502",
-            full_address="user address"
+        cls.address = f.create_test_address(
+            user=cls.user
         )
         
         # other user
-        cls.other_user = User.objects.create_user(
-            phone_number="09102233696",
-            password="password-123"
+        cls.other_user = f.create_test_user(
+            phone_number="09190000000"
         )
         
         # other address
-        cls.other_address = Address.objects.create(
+        cls.other_address = f.create_test_address(
             user=cls.other_user,
-            title="word address",
-            province="Qazvin",
-            city="Qazvin",
-            postal_code="3516454502",
-            full_address="address"   
+            title="Work"
         )
           
     def get_url_kwargs(self):
