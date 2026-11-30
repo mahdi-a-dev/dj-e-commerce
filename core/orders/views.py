@@ -101,7 +101,7 @@ def place_order(request):
         for error in exc.messages:
             messages.error(request, error)
             
-            return redirect("order:checkout")
+        return redirect("orders:checkout")
     
     return redirect(
         "payment:page",

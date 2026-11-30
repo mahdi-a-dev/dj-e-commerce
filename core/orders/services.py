@@ -39,6 +39,11 @@ def validate_cart(user, cart, address):
             "سبد خرید شما خالی است."
         )
     
+    if cart.user_id != user.id:
+        raise ValidationError(
+            "این سبد خرید متعلق به شما نیست."
+        )
+    
     if address.user_id != user.id:
         raise ValidationError(
             "آدرس انتخاب‌ شده متعلق به شما نیست."
