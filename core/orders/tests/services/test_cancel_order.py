@@ -45,7 +45,6 @@ class TestCancelOrderService(TestCase):
 
         cls.order = of.create_test_order(
             user=cls.user,
-            profile=cls.profile,
             address=cls.address,
             subtotal=Decimal(2000),
             discount_amount=Decimal(0),

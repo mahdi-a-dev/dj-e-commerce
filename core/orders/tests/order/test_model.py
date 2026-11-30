@@ -19,9 +19,7 @@ class TestOrderModel(TestCase):
 
         cls.order = of.create_test_order(
             user=cls.user,
-            profile=cls.user.profile,
             address=cls.address,
-            total=Decimal(800)
         )
         
     def test_model_entry(self):

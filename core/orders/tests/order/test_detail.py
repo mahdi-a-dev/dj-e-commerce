@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.urls import reverse
 from decimal import Decimal
 from common.tests.factories import (
     accounts_factories as af,
@@ -37,7 +38,6 @@ class TestOrderDetailView(
 
         cls.order = of.create_test_order(
             user=cls.user,
-            profile=cls.profile,
             address=cls.address
             
         )
@@ -62,7 +62,6 @@ class TestOrderDetailView(
 
         order = of.create_test_order(
             user=user,
-            profile=profile,
             address=address,
             subtotal=Decimal(500),
             discount_amount=Decimal(0),
@@ -77,3 +76,15 @@ class TestOrderDetailView(
                 
         self.assertContains(response, self.order.total)
         self.assertNotContains(response, order.total)
+        
+        # User request another user's order
+        response = self.client.get(
+            reverse(
+                self.url_name,
+                kwargs={
+                    "order_key": order.order_key
+                }
+            )
+        )
+        
+        self.assertEqual(response.status_code, 404)

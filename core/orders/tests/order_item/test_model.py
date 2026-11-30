@@ -30,7 +30,6 @@ class TestOrderItemModel(TestCase):
 
         cls.order = of.create_test_order(
             user=cls.user,
-            profile=cls.profile,
             address=cls.address
         )
         
@@ -48,4 +47,5 @@ class TestOrderItemModel(TestCase):
         self.assertTrue(isinstance(data, OrderItem))
         self.assertEqual(str(data), f"OrderItem-({data.product_title})")
         
+        self.assertEqual(data.product_title, self.product.title)
         self.assertEqual(data.total_price, Decimal(3000))

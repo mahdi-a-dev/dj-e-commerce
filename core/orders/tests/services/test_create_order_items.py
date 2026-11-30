@@ -45,7 +45,6 @@ class TestCreateOrderItemsService(TestCase):
         
         cls.order = of.create_test_order(
             user=cls.user,
-            profile=cls.profile,
             address=cls.address
         )
     

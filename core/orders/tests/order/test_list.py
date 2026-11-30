@@ -36,9 +36,7 @@ class TestOrderListView(
 
         cls.order = of.create_test_order(
             user=cls.user,
-            profile=cls.profile,
             address=cls.address
-            
         )
 
     def test_user_can_only_see_own_orders(self):
@@ -58,7 +56,6 @@ class TestOrderListView(
 
         order = of.create_test_order(
             user=user,
-            profile=profile,
             address=address,
             subtotal=Decimal(500),
             discount_amount=Decimal(0),
