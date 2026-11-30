@@ -42,7 +42,27 @@ class TestValidateCartService(TestCase):
                 address=self.address
             )
     
-    def test_user_is_not_owner(self):
+    def test_address_does_not_belong_to_user(self):
+        """
+        Test validate cart when address does not belong to user.
+        """
+        another_user = af.create_test_user(
+            phone_number="09190000000"
+        )
+        
+        cf.create_test_cart_item(
+            cart=another_user.cart,
+            product=self.product
+        )
+                
+        with self.assertRaises(ValidationError):
+            validate_cart(
+                user=another_user,
+                cart=another_user.cart,
+                address=self.address
+            )
+    
+    def test_cart_does_not_belong_to_user(self):
         """
         Test validate cart when user is not owner.
         """
@@ -50,9 +70,14 @@ class TestValidateCartService(TestCase):
             phone_number="09190000000"
         )
         
+        cf.create_test_cart_item(
+            cart=another_user.cart,
+            product=self.product
+        )
+        
         with self.assertRaises(ValidationError):
             validate_cart(
-                user=another_user,
+                user=self.user,
                 cart=another_user.cart,
                 address=self.address
             )
