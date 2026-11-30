@@ -5,6 +5,9 @@ User = get_user_model()
 
 
 def create_test_user(**kwargs):
+    """
+    Create an user with consistent default data.
+    """
     defaults = {
         "phone_number": "09100000000",
         "password":"test-123"
@@ -14,6 +17,9 @@ def create_test_user(**kwargs):
     return User.objects.create_user(**defaults)
 
 def create_test_address(user, **kwargs):
+    """
+    Create an address with consistent default data.
+    """
     defaults = {
         "user": user,
         "title": "Home",

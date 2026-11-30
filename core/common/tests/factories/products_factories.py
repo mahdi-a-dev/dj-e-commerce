@@ -2,6 +2,9 @@ from products.models import Product, Category
 from decimal import Decimal
 
 def create_test_category(**kwargs):
+    """
+    Create an category with consistent default data.
+    """
     defaults = {
         "name": "tech",
         "slug": "tech"
@@ -11,6 +14,9 @@ def create_test_category(**kwargs):
     return Category.objects.create(**defaults)
 
 def create_test_product(category, **kwargs):
+    """
+    Create an product with consistent default data.
+    """
     defaults = {
         "category": category,
         "title": "product 1",
@@ -25,6 +31,9 @@ def create_test_product(category, **kwargs):
     return Product.objects.create(**defaults)
 
 def create_test_products(category, stock_quantity, number_of_product):
+    """
+    Create products with a specified given number.
+    """
     return Product.objects.bulk_create(
             [
                 Product(
