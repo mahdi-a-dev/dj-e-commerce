@@ -72,5 +72,3 @@ ruff check .
 ## Environment
 
 See `.env.example` for required variables (`SECRET_KEY`, database credentials, etc.).
-
-No commit was made.
