@@ -8,7 +8,7 @@ def front_view(request):
     Front View contains leatest products and discounts and also main categories.
     """
     # leatest products
-    products = Product.objects.get_actives()[0:5]
+    products = Product.objects.get_actives().order_by("-created", "-pk")[0:5]
 
     # leatest discounts
     now = timezone.localdate()
