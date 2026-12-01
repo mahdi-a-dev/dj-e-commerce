@@ -1,5 +1,6 @@
 {% extends "base/base.html" %}
 {% load static %}
+{% load persian_digits %}
 {% load humanize %}
 
 {% block title %}{{ product.title }}{% endblock %}
@@ -24,7 +25,7 @@
                     </div>
                     {% if product.is_low_stock %}
                         <div class="stock stock-low">
-                            فقط {{ product.stock_quantity }} عدد در انبار باقی مانده است
+                            فقط {{ product.stock_quantity|persian_digits }} عدد در انبار باقی مانده است
                         </div>
                     {% else %}
                         <div class="stock stock-in">

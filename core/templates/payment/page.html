@@ -1,5 +1,6 @@
 {% extends "base/base.html" %}
 {% load static %}
+{% load persian_digits %}
 {% load humanize %}
 {% block title %}پرداخت{% endblock %}
 
@@ -9,7 +10,7 @@
         <div class="page-header">
             <h1 class="page-title">پرداخت آزمایشی</h1>
         </div>
-        <p>سفارش شماره {{ payment.order.pk }}</p>
+        <p>سفارش شماره {{ payment.order.pk|persian_digits }}</p>
         <hr style="margin:1rem 0; border:none; border-top:1px solid var(--color-border);">
         <form method="post">
             {% csrf_token %}

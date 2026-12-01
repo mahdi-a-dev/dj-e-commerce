@@ -1,5 +1,6 @@
 {% extends "base/base.html" %}
 {% load static %}
+{% load persian_digits %}
 {% load humanize %}
 {% block title %}سبد خرید{% endblock %}
 
@@ -24,13 +25,13 @@
                     <div style="margin-bottom:0.5rem;">
                         {% if item.product.discount_amount %}
                             <span class="discount-badge">{{ item.product.discount.percentage }}%</span>
-                            <del>{{ item.product.price|intcomma }}</del>
-                            <strong>{{ item.product.final_price|intcomma }}</strong> تومان
+                            <del>{{ item.product.price|persian_digits|intcomma:False }}</del>
+                            <strong>{{ item.product.final_price|persian_digits|intcomma:False }}</strong> تومان
                         {% else %}
-                            <strong>{{ item.product.price|intcomma }}</strong> تومان
+                            <strong>{{ item.product.price|persian_digits|intcomma:False }}</strong> تومان
                         {% endif %}
                     </div>
-                    <p style="font-size:0.875rem; color:var(--color-text-muted);">تعداد: {{ item.quantity }}</p>
+                    <p style="font-size:0.875rem; color:var(--color-text-muted);">تعداد: {{ item.quantity|persian_digits }}</p>
                 </div>
                 <div class="cart-item-actions">
                     <form method="post" action="{% url 'cart:update-quantity' pk=item.pk %}" style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">

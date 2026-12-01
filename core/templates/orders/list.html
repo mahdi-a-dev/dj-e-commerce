@@ -1,5 +1,6 @@
 {% extends "base/base.html" %}
 {% load static %}
+{% load persian_digits %}
 {% load humanize %}
 {% block title %}سفارش ها{% endblock %}
 
@@ -15,7 +16,7 @@
             <div class="order-detail-row"><strong>استان:</strong> {{ order.shipping_province }}</div>
             <div class="order-detail-row"><strong>شهر:</strong> {{ order.shipping_city }}</div>
             <div class="order-detail-row"><strong>وضعیت:</strong> <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span></div>
-            <div class="order-detail-row"><strong>مبلغ نهایی:</strong> {{ order.total|intcomma:False }} تومان</div>
+            <div class="order-detail-row"><strong>مبلغ نهایی:</strong> {{ order.total|persian_digits|intcomma:False }} تومان</div>
         </div>
     {% empty %}
         <div class="empty-state">
