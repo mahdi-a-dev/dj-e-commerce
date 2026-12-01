@@ -9,14 +9,14 @@
         <div class="page-header">
             <h1 class="page-title">پروفایل من</h1>
         </div>
-        <p>شماره تماس: {{ user.phone_number.as_national }}</p>
+        <p>شماره تلفن: <bdo dir="ltr">{{ user.phone_number.as_national }}</bdo></p>
         <p>نام: {{ user.profile.first_name }}</p>
         <p>نام خانوادگی: {{ user.profile.last_name }}</p>
     </div>
 
     <div class="form-actions" style="margin-top:1.5rem;">
         <a href="{% url 'accounts:addresses'%}" class="btn btn-outline">آدرس ها</a>
-        <a href="{% url 'accounts:edit-profile' %}" class="btn btn-outline">ويرايش اطلاعات شخصية</a>
+        <a href="{% url 'accounts:edit-profile' %}" class="btn btn-outline">ويرايش اطلاعات شخصی</a>
         <a href="{% url 'orders:list' %}" class="btn btn-outline">سفارشات من</a>
     </div>
 </div>

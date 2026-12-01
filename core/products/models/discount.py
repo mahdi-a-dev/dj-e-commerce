@@ -1,9 +1,9 @@
-from django.db import models
-from django.utils import timezone
-from django.core.exceptions import ValidationError
-from django.db.models import CheckConstraint, Q, F
-from django.core.validators import MinValueValidator, MaxValueValidator
 from common.models.time_stamps import TimeStampeModel
+from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
+from django.db.models import CheckConstraint, F, Q
+from django.utils import timezone
 
 
 class Discount(TimeStampeModel):

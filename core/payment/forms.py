@@ -1,17 +1,13 @@
 from django import forms
 
+
 class PaymentStatusForm(forms.Form):
-    STATUS_CHOICES = [
-        ("success", "موفق"),
-        ("failed", "ناموفق")
-    ]
-    
-    payment_id = forms.IntegerField(
-        widget=forms.HiddenInput()
-    )
+    STATUS_CHOICES = [("success", "موفق"), ("failed", "ناموفق")]
+
+    payment_id = forms.IntegerField(widget=forms.HiddenInput())
     status = forms.ChoiceField(
+        label="وضعیت پرداخت",
         choices=STATUS_CHOICES,
         required=True,
-        widget=forms.RadioSelect()
+        widget=forms.Select(),
     )
-    

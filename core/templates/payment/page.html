@@ -14,13 +14,17 @@
         <form method="post">
             {% csrf_token %}
             {% for field in form %}
-                <div class="form-group">
-                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.is_hidden %}
                     {{ field }}
-                    {% if field.errors %}
-                        <div class="form-errors">{{ field.errors }}</div>
-                    {% endif %}
-                </div>
+                {% else %}
+                    <div class="form-group">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="form-errors">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endif %}
             {% endfor %}
             <button type="submit" class="btn btn-full">تایید پرداخت</button>
         </form>

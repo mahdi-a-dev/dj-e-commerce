@@ -264,4 +264,6 @@ poetry.toml
 # LSP config files
 pyrightconfig.json
 
+/payment_gateway_example/
+
 # End of https://www.toptal.com/developers/gitignore/api/django,python

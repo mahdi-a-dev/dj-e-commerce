@@ -1,9 +1,10 @@
 from datetime import timedelta
 
+from common.tests.factories import products_factories as f
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.utils import timezone
-from common.tests.factories import products_factories as f
+
 from products.models import Discount
 
 
@@ -11,14 +12,9 @@ class TestDiscountModel(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.category = f.create_test_category()
-        cls.product1 = f.create_test_product(
-            category=cls.category,
-            title="Pc"
-        )
+        cls.product1 = f.create_test_product(category=cls.category, title="Pc")
         cls.product2 = f.create_test_product(
-            category=cls.category,
-            title="Tv",
-            is_active=False
+            category=cls.category, title="Tv", is_active=False
         )
         cls.data = Discount.objects.create(
             name="Discount",

@@ -1,28 +1,26 @@
+from decimal import Decimal
+
+from common.tests.factories import products_factories as f
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
-from common.tests.factories import products_factories as f
+
 from products.models import Product
-from decimal import Decimal
 
 
 class TestProductModel(TestCase):
     """
     Test product model.
     """
+
     @classmethod
     def setUpTestData(cls):
         cls.category = f.create_test_category()
         cls.data1 = f.create_test_product(
-            category=cls.category,
-            title="Pc",
-            stock_quantity=3
+            category=cls.category, title="Pc", stock_quantity=3
         )
         cls.data2 = f.create_test_product(
-            category=cls.category,
-            title="Tv",
-            stock_quantity=10,
-            is_active=False
+            category=cls.category, title="Tv", stock_quantity=10, is_active=False
         )
 
     def test_products_model_entry(self):
@@ -50,19 +48,13 @@ class TestProductModel(TestCase):
         Test product fails to save when price is negative
         """
         with self.assertRaises(IntegrityError), transaction.atomic():
-            f.create_test_product(
-                category=self.category,
-                price=Decimal(-1)
-            )
+            f.create_test_product(category=self.category, price=Decimal(-1))
 
     def test_is_in_stock(self):
         """
         Test is_in_stock method
         """
-        product = f.create_test_product(
-            category=self.category,
-            stock_quantity=0
-        )
+        product = f.create_test_product(category=self.category, stock_quantity=0)
 
         self.assertFalse(product.is_in_stock)
         self.assertTrue(self.data1.is_in_stock)

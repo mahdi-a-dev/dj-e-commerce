@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from payment.models import Payment
 
 
@@ -9,4 +10,3 @@ class PaymentAdmin(admin.ModelAdmin):
     raw_id_fields = ("order",)
     date_hierarchy = "created"
     ordering = ("-created",)
-    

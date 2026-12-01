@@ -1,5 +1,5 @@
-from django.contrib.auth import get_user_model
 from accounts.models import Address
+from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
@@ -8,13 +8,11 @@ def create_test_user(**kwargs):
     """
     Create an user with consistent default data.
     """
-    defaults = {
-        "phone_number": "09100000000",
-        "password":"test-123"
-    }
+    defaults = {"phone_number": "09100000000", "password": "test-123"}
     defaults.update(kwargs)
-    
+
     return User.objects.create_user(**defaults)
+
 
 def create_test_address(user, **kwargs):
     """
@@ -26,8 +24,8 @@ def create_test_address(user, **kwargs):
         "province": "Tehran",
         "city": "Tehran",
         "postal_code": "3300000000",
-        "full_address": "User address"
+        "full_address": "User address",
     }
     defaults.update(kwargs)
-    
+
     return Address.objects.create(**defaults)

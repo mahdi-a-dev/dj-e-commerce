@@ -1,6 +1,6 @@
+from common.tests.factories import products_factories as f
 from django.test import TestCase
 from django.urls import reverse
-from common.tests.factories import products_factories as f
 
 from products.models import Category
 
@@ -9,6 +9,7 @@ class TestCategoryModel(TestCase):
     """
     Test category model.
     """
+
     def setUp(self):
         self.category = f.create_test_category()
 

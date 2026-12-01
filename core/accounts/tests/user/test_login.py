@@ -1,58 +1,43 @@
-from django.test import TestCase
-from accounts.forms import LoginForm
-from django.urls import reverse
 from common.tests.factories import accounts_factories as f
+from django.test import TestCase
+from django.urls import reverse
+
+from accounts.forms import LoginForm
 
 
 class LoginTests(TestCase):
     """
     Test user login
     """
+
     @classmethod
     def setUpTestData(cls):
         cls.url = reverse("accounts:login")
-        
-        cls.user = f.create_test_user(
-            phone_number="09102263465"
-        )
-        
-        cls.valid_data = {
-            "username": "09102263465",
-            "password": "test-123"
-        }
-        
-    
+
+        cls.user = f.create_test_user(phone_number="09102263465")
+
+        cls.valid_data = {"username": "09102263465", "password": "test-123"}
+
     def test_user_can_login(self):
         """
         test valid user login successfully.
         """
-        response = self.client.post(
-            self.url,
-            data=self.valid_data
-        )
-        
+        response = self.client.post(self.url, data=self.valid_data)
+
         self.assertEqual(response.status_code, 302)
-        
-        self.assertEqual(
-            self.client.session["_auth_user_id"],
-            str(self.user.pk)
-        )
-    
+
+        self.assertEqual(self.client.session["_auth_user_id"], str(self.user.pk))
+
     def test_data_is_valid(self):
         """
         Test from is valid or invalid.
         """
-        valid_form = LoginForm(
-            data=self.valid_data
-        )
-        
+        valid_form = LoginForm(data=self.valid_data)
+
         # invalid email
         invalid_form = LoginForm(
-            data={
-                "username": "invalid-phone",
-                "password": "test-123"
-            }
+            data={"username": "invalid-phone", "password": "test-123"}
         )
-        
+
         self.assertTrue(valid_form.is_valid())
         self.assertFalse(invalid_form.is_valid())

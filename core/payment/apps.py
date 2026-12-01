@@ -2,5 +2,5 @@ from django.apps import AppConfig
 
 
 class PaymentConfig(AppConfig):
-    name = 'payment'
+    name = "payment"
     verbose_name = "پرداخت"

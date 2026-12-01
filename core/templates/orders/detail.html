@@ -12,7 +12,7 @@
     <div class="order-card">
         <h3>اطلاعات مشتری</h3>
         <div class="order-detail-row"><strong>نام:</strong> {{ order.full_name }}</div>
-        <div class="order-detail-row"><strong>شماره تماس:</strong> {{ order.phone_number }}</div>
+        <div class="order-detail-row"><strong>شماره تماس: </strong> <bdo dir="ltr"> {{ user.phone_number.as_national }} </bdo></div>
     </div>
 
     <div class="order-card">
@@ -43,9 +43,9 @@
 
     <hr style="margin:2rem 0; border:none; border-top:1px solid var(--color-border);">
 
-    {% if order.is_expired %}
+    {% if order.status == "pending-payment" and order.is_expired %}
         سفارش منقضی شده است.
-    {% elif order %}
+    {% elif order.status == "pending_payment" %}
         <a href="{% url 'payment:page' order_key=order.order_key %}" class="btn">پرداخت سفارش</a>
     {% endif %}
 </div>

@@ -1,9 +1,10 @@
-from django.db import models
-from django.urls import reverse
-from decimal import Decimal, ROUND_HALF_UP
-from django.db.models import CheckConstraint, Q
-from django.core.validators import MinValueValidator
+from decimal import ROUND_HALF_UP, Decimal
+
 from common.models.time_stamps import TimeStampeModel
+from django.core.validators import MinValueValidator
+from django.db import models
+from django.db.models import CheckConstraint, Q
+from django.urls import reverse
 
 
 class ProductManager(models.Manager):
@@ -111,7 +112,6 @@ class Product(TimeStampeModel):
     def get_absolute_url(self):
         return reverse("products:detail", args=[self.pk, self.slug])
 
-
     class Meta(TimeStampeModel.Meta):
         verbose_name = "محصول"
         verbose_name_plural = "محصولات"
@@ -128,6 +128,7 @@ class ProductImage(models.Model):
     """
     Represent Product images model for product model.
     """
+
     product = models.ForeignKey(
         Product,
         on_delete=models.CASCADE,

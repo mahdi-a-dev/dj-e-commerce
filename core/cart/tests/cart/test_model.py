@@ -1,17 +1,18 @@
-from django.test import TestCase
 from common.tests.factories import accounts_factories as f
-from cart.models import Cart
+from django.test import TestCase
 
+from cart.models import Cart
 
 
 class TestCartModel(TestCase):
     """
     Test cart model.
     """
+
     @classmethod
     def setUpTestData(cls):
         cls.user = f.create_test_user()
-        
+
         cls.cart = cls.user.cart
 
     def test_model_entry(self):

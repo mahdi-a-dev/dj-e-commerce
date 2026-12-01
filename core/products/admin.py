@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Product, ProductImage, Category, Discount
+from .models import Category, Discount, Product, ProductImage
 
 
 class ProductImageInline(admin.TabularInline):

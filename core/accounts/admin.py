@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from accounts.models import User, Profile, Address
+
+from accounts.models import Address, Profile, User
 
 
 @admin.register(User)
@@ -10,18 +11,33 @@ class UserAdmin(UserAdmin):
     list_filter = ("phone_number", "is_staff", "is_active", "is_superuser")
     fieldsets = (
         ("Authentication", {"fields": ("phone_number", "password")}),
-        ("Permissions", {"fields": ("is_staff", "is_active", "is_superuser",)}),
+        (
+            "Permissions",
+            {
+                "fields": (
+                    "is_staff",
+                    "is_active",
+                    "is_superuser",
+                )
+            },
+        ),
         ("Group permissions", {"fields": ("groups", "user_permissions")}),
         ("Important dates", {"fields": ("last_login",)}),
-
     )
     add_fieldsets = (
-        (None, {
-            "classes": ("wide",),
-            "fields": (
-                "phone_number", "password1", "password2", "is_staff",
-                "is_active", "is_superuser",
-            )}
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": (
+                    "phone_number",
+                    "password1",
+                    "password2",
+                    "is_staff",
+                    "is_active",
+                    "is_superuser",
+                ),
+            },
         ),
     )
 
