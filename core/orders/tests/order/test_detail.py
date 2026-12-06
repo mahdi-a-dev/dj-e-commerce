@@ -67,9 +67,11 @@ class TestOrderDetailView(
         self.client.force_login(self.user)
 
         response = self.client.get(self.get_url())
+        
+        from .helper import to_persian_digits
 
-        self.assertContains(response, self.order.total)
-        self.assertNotContains(response, order.total)
+        self.assertContains(response, to_persian_digits(self.order.total))
+        self.assertNotContains(response, to_persian_digits(order.total))
 
         # User request another user's order
         response = self.client.get(

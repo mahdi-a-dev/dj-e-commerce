@@ -62,5 +62,7 @@ class TestOrderListView(
 
         response = self.client.get(self.get_url())
 
-        self.assertContains(response, self.order.total)
-        self.assertNotContains(response, order.total)
+        from .helper import to_persian_digits
+
+        self.assertContains(response, to_persian_digits(self.order.total))
+        self.assertNotContains(response, to_persian_digits(order.total))

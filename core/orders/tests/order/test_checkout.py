@@ -81,4 +81,7 @@ class TestCheckoutView(
         self.assertContains(response, self.profile.first_name)
         self.assertContains(response, self.address.full_address)
         self.assertContains(response, number_of_items)
-        self.assertContains(response, total)
+        
+        from .helper import to_persian_digits
+        
+        self.assertContains(response, to_persian_digits(total))
